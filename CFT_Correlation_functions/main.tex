@@ -1,0 +1,286 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{jheppub} % for details on the use of the package, please see the JINST-author-manual
+\usepackage{lineno}
+% \linenumbers
+
+\usepackage{hyperref}      
+\usepackage{booktabs}		 
+% \usepackage{a4wide}     
+\usepackage{hyperref}    
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+% \usepackage{tikz-feynman}
+\usepackage{slashed}
+\usepackage{bbm}
+\usepackage{bm}
+\usepackage{amsmath}
+\usepackage{tensor}
+\usepackage{mathtools}
+\usepackage{xcolor}      
+\usepackage{graphicx}    
+% \usepackage[margin=2.5cm]{geometry}
+\usepackage{caption}     
+\usepackage{subcaption}  
+% \usepackage{tikz-feynman}
+\usepackage{minted}      
+%\usepackage[T1]{fontenc} 
+\usepackage{lmodern}     
+\usepackage{tcolorbox}
+\usepackage{setspace}    
+\usepackage{csquotes}    
+\usepackage{xcolor}
+\usepackage{setspace}    
+\usepackage{longtable,booktabs,array} 
+% \usepackage[
+%   backend=biber,
+%   style=plain,  
+% ]{biblatex}  
+% \usepackage{biblatex}
+% \addbibresource{mybib.bib}
+% \usepackage{fancyhdr}
+% \pagestyle{fancy}
+% \fancyhf{} % Clear all header and footer fields
+% \fancyhead[R]{\thepage} % Set page number in header-right
+% \renewcommand{\headrulewidth}{0pt}
+
+
+
+% \arxivnumber{1234.56789} % if you have one
+
+\title{\boldmath Notes on $AdS$ transition amplitudes and $CFT$ correlators}
+
+
+\author{Diku Khanikar}
+\affiliation{Indian Institute of Technology,
+Gandhinagar, Gujarat, India}
+% \affiliation{Another University,\\
+% different-address, Country}
+
+% E-mail addresses: only for the corresponding author
+\emailAdd{diku.khanikar@iitgn.ac.in}
+
+\abstract{These notes are a personal collection of material on quantum correlators that I found useful while studying quantum field theory and conformal field theory. They compile standard results and techniques drawn from textbooks, review articles, and online lecture series, with all sources cited alongside the relevant discussions. The focus is on correlation functions, their formulation via path integrals, and the structure of correlators in conformal field theory, including symmetry constraints and operator product expansions. The goal is not originality, but to assemble a coherent set of notes that clarifies connections between different approaches and serves as a convenient reference to me. I am writing these for my future reference.}
+
+
+
+\begin{document}
+
+\maketitle
+
+\flushbottom
+
+\section{Introduction}
+\subsection{Path Integrals}
+
+There are two methods to describe a quantum system. The first one is better known: canonical quantization. Classical quantities are replaced by operators acting on a vector space in which the states of the system reside. The second method, a younger one, is called the \emph{path integration} or \emph{functional integration} method. It has the advantage of being more intuitive, and allows formal manipulations. The advantage of this method become more apparent only for system with infinite number of degrees of freedom. In other cases, the interest is rather academic or pedagogical. This method has a formal analogy with statistical mechanics, so that we can study the formulation of quantum mechanics or quantum field theory at finite temperature too.
+
+\subsubsection{System with One Degree of Freedom}
+
+We will try to derive the path-integral method from the canonical quantization of a simple system: a point particle of mass $m$ moving in an external potential $V(x)$. The Hamiltonian of this system is time-independent. \begin{align}
+    H = K + V(\hat x) \qquad \quad, \quad \qquad K = \frac{\hat p^2}{2m}\quad \qquad, \quad \qquad [\hat x, \hat p] = i
+\end{align}
+We introduce an evolution operator $U(t)$, which brings a state $|\psi\rangle$ at time $t_0$ to the time $t_0+t$:\begin{align}
+    U(t)= e^{-iHt}
+\end{align}
+
+First, we calculate the matrix elements of $U(\delta t)$ in the basis $ \{ |x\rangle \}$ of position eigenstates, $\delta t \to $infinitesimal time interval. Upto order in $\delta t$:
+\begin{equation}
+\begin{aligned}[b]
+    \langle x|e^{-i(K + V)\delta t}|x\rangle &= \langle x | e^{-iK\delta t} e^{-iV\delta t} e^{\mathcal{O}(\delta t^{2})} | x' \rangle \\
+&\approx \int \frac{dp}{2\pi}\,
+\langle x | e^{-iK\delta t} | p \rangle
+\langle p | e^{-iV\delta t} | x' \rangle \\
+&= \int \frac{dp}{2\pi}\,
+\exp\!\left\{
+-i\delta t
+\left[
+\frac{p^{2}}{2m}
+- p\,\frac{(x-x')}{\delta t}
++ V(x')
+\right]
+\right\} \\
+&= \sqrt{\frac{m}{2\pi i \delta t}}\,
+\exp\!\left\{
+i\underbrace{\delta t
+\left[
+\frac{1}{2}m\,\frac{(x-x')^{2}}{\delta t^{2}}
+- V(x')
+\right]}_{\text{infinitesimal action }S(x',x; \:\delta t)}
+\right\}   \label{eq:action}
+\end{aligned}
+\end{equation}
+In the first step we have used the Baker-Campbell-Hausdroff formula and used the approximation $$e^{\epsilon(A+B)}=e^{\epsilon A}e^{\epsilon B}e^{O(\epsilon^2)}$$and in the second step, we have neglected the terms of order $(\delta t)^2$ and inserted a completeness relation $$\int \frac{dp}{2\pi}|p\rangle\langle p| = 1, \qquad \text{where }|p\rangle \text{ is an eigenstate of momentum with } \langle x|p \rangle = e^{ipx}$$
+In the last step, we completed the square and performed a Gaussian integration, which is strictly valid when the time interval $\delta t$ has a small, negative imaginary part. We do this by shifting the time interval to the complex plane for the integration as $\delta t \to \delta t(1 - i\epsilon)$ and taking the limit of $\epsilon\to 0^+$ as $\epsilon > 0$. Taking this assumption to be implicit, let me do the integration clearly, the integration measure is $dp$, therefore look at the part inside the exponential, we will get $$-i\delta t \left[\frac{p^{2}}{2m}- p\,\frac{(x-x')}{\delta t}+ V(x')\right]$$ which can be solved by completing the  square. \begin{align*}
+    &-i\delta t\frac{1}{2m}\left[p^2- p\,\frac{(x-x')2m}{\delta t}+ 2mV(x')\right] \\ &=-i\delta t\frac{1}{2m}\left[p^2- \frac{(x-x')2m}{\delta t}p+\left(\frac{(x-x')2m}{2\delta t}\right)^2-\left(\frac{(x-x')2m}{2\delta t}\right)^2+ 2mV(x')\right] \\
+    &=-i\delta t\left(\frac{1}{2m}\right)\left[p-\frac{(x-x')m}{\delta t}\right]^2+\left[i\frac{(x-x')^2m}{2\delta t}-i\delta tV(x')\right] \qquad \text{exponentiating this} \\ &\text{and integrating the } p\text{ part of the exponential}
+\end{align*}
+we get directly, \begin{align*}
+    \int \frac{dp}{2\pi}\exp\left\{-i\delta t\left(\frac{1}{2m}\right)\left[p-\frac{(x-x')m}{\delta t}\right]^2\right\} = \sqrt{\frac{m}{2\pi i \delta t}} \\ 
+\text{by using} \int dx \exp(-ax^2) = \sqrt{\frac{\pi}{a}} \tag{cf. eq \eqref{eq:action}}
+\end{align*}
+
+The infinitesimal action $S(x',x; \:\delta t)$ corresponds to the passage of the system from $x'$ to $x$ in a time $\delta t$. We can write, to the first order, from equation \eqref{eq:action}
+\begin{align}
+    \langle x|U(\delta t)|x'\rangle = \sqrt{\frac{m}{2\pi i\delta t}}\exp iS(x',x; \:\delta t) \label{eq:approx}
+\end{align}
+Secondly, we consider $\langle x_f|U(t)|x_i\rangle$, which is the probability amplitude for the system, initially at a well-defined position $x_i$, to evolve in a finite time $t$ toward the position $x_f$. This amplitude is called the \emph{propagator} and may be obtained by dividing the interval of time $t$ in N subintervals $t/N$ and inserting completeness relations:
+\begin{align*}
+    \langle x_f|U(t)|x_i\rangle = &\left\{ \frac{m}{2\pi i\delta t}\right\}^{N/2}\int \prod_{j=1}^{N-1}dx_j\langle x_f|U(t/N)|x_{N-1}\rangle \\
+    & \:\:\: \times \langle x_{N-1}|U(t/N)|x_{N-2}\rangle\cdots \langle x_1|U(t/N)|x_{i}\rangle
+\end{align*}
+The error made in using Eq. \eqref{eq:approx} for each factor is of order $1/N^2$, and the total error is of order $1/N$. Therefore, in the large $N$ limit one may write
+\begin{align*}
+    \langle x_f | U(t) | x_i \rangle=\lim_{N\to\infty}\left\{\frac{mN}{2\pi i t}\right\}^{\!N/2}\int\prod_{j=1}^{N-1} dx_j\;\exp\:i S[x]
+\end{align*}
+where $S[x]$ is the action associated with the discrete trajectory $x_j$, $j=0,1\cdots N$ with $x_0 = x_i$ and $x_N = x_f$. If we define the "functional integration measure" as \begin{align}
+    [dx]=\lim_{N\to\infty}\prod_{j=1}^{N-1}\left\{\sqrt{\frac{mN}{2\pi i t}}\; dx_j\right\}
+\end{align}
+we may then write our fundamental result as follows:\begin{equation}
+\boxed{
+\langle x_f | U(t) | x_i \rangle
+=
+\int_{(x_i,0)}^{(x_f,t)}
+[dx]\;
+\exp\:i S[x]  \label{eq:pathin}
+}
+\end{equation}
+where the action is given by \begin{align}
+    S[x]=\int dt\,\left(\frac{1}{2}m\dot{x}^{2}-V(x)\right) \label{eq:act}
+\end{align}
+
+The interpretation of Eq. \eqref{eq:pathin} is that each possible trajectory going from $x_i$ to $x_f$ in a time $t$ contributes to the amplitude $\langle x_f | U(t) | x_i \rangle$ with a weight equal to the exponential of $i$ times its action \eqref{eq:act}. The trajectories contributing the most are those around which the phase of the exponential varies the least, that is, those with stationary action: \emph{the classical trajectories}. For more precision, we replace every $S$ by $S/\hbar$. So the classical limit is valid when the action of the classical trajectory is much smaller than $\hbar$: \emph{the correspondence principle}. The Eq. \eqref{eq:pathin} is fully equivalent to the Schrödinger equation in the sense that it incorporates the dynamics of the system.
+
+\subsubsection{Path Integration for Quantum Fields}
+
+Similar to the path integration of a point particle. The integration measure can be defined by dividing time and space into infinitesimal intervals and integrating over each field variable $\varphi(\bm{x},t)$ at every point. Unlike canonical quantization, path integral quantization does not pick time as a special dimension at the outset - this is the beauty of the method. That means, if a field theory is Lorentz invariant classically, this invariance is manifestly maintained by path-integral quantization. We write the probability amplitude for the transition as \begin{align}
+    \boxed{\langle \varphi_f(\bm{x},t_f)|\varphi_i(\bm{x},t_i)\rangle = \int [d\varphi(\bm{x},t)]e^{iS[\varphi]}}
+\end{align}
+
+When dealing with fermions, spin half-integer fields, we recast the demonstration of the section \S~1.1.1 into the language of the Grassmann variables and we write a similar expression as \begin{align}
+    \boxed{\langle \psi_f(\bm{x},t_f)|\psi_i(\bm{x},t_i)\rangle = \int [d\bar\psi d\psi]e^{iS[\bar \psi, \psi]}}
+\end{align}
+This is the transition amplitude between the classical configuration $\psi_i(\bm{x},t_i)$ and $\psi_f(\bm{x},t_f)$. These are the Grassmann variables appearing in the functional integration or we can call the fermionic operators. A better argument can be found in \cite{a}.
+
+
+
+
+
+\subsection{Correlation Functions in QFT}
+
+In quantum field theory, we often calculate the scattering amplitudes with the $S$-matrix, between various asymptotic states(we mean free particles). These amplitudes are given by Green functions, or, by analogy with statistical mechanics, \emph{correlation functions}.
+
+\subsubsection{System with One Degree of Freedom (again!!)}
+
+For a point particle, the $n$-point correlation function is defined as \begin{align}
+    \langle x(t_1)x(t_2)x(t_3)\cdots x(t_n)\rangle = \langle 0|\mathcal{T}\left\{x(t_1)x(t_2)x(t_3)\cdots x(t_n)\right\}|0\rangle
+\end{align}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% NEW SECTION
+
+\section{Global Conformal Invariance}
+
+This section deals with a general introduction to conformal symmetry in arbitrary dimension, I will mainly focus the main generators and on the conformal correlators starting with the conformal transformation in the following section. The conformal group in dimension $d$ is identified with the non-compact group $SO(d+1,1)$. Conformal field theory is quite different than quantum field theory because we don't often write the Lagrangian everywhere in CFT's unlike we do in quantum field theory. So let us look at what is basically a conformal transformation and what are the group properties.
+
+\subsection{The Conformal Group}
+
+Talking in space-time of dimension $d$, we define a metric tensor which we denote by $g_{\mu\nu}$. If we have an invertible mapping of the spacetime coordinates $\bm{x}\to \bm{x}'$, that leaves the metric tensor invariant upto a scale such that \begin{align}
+    g'_{\mu\nu}(\bm{x}')=\Lambda(\bm{x})g_{\mu\nu}(\bm{x}) \quad , \text{where strictly }\Lambda(\bm{x})>0 \label{eq:conf}
+\end{align} 
+then such kind of transformations are called conformal transformations. In other words, a conformal transformation is locally equivalent to a (pseudo)rotation and a dilation. This set of conformal transformation, manisfestly forms a group, and it obviously has the Poincaré group as a subgroup, as the well known Poincaré group corresponds to the transformation where $\Lambda(\bm{x})\equiv 1$. Conformal transformation preserves angles, between two arbitrary curves crossing each other at some point, despite a local dilation. So we can say, conformal group preserves angles. 
+
+Now we turn to the definition \eqref{eq:conf} with an infinitesimal transformation $x^\mu\to x'^\mu=x^\mu + \epsilon^\mu(\bm{x})$. Now by the definition of tensor transformation, we have \begin{align}
+    g'_{\mu\nu} = \frac{\partial x^\alpha}{\partial x'^\mu}\frac{\partial x^\beta}{\partial x'^\nu}g_{\alpha \beta} \label{eq:gtransformation}
+\end{align}
+Now since the transformation is $x^\mu\to x'^\mu=x^\mu + \epsilon^\mu(\bm{x})$, we have $x^\mu = x'^\mu - \epsilon^\mu(\bm{x'})$, so we get \begin{align*}
+    \frac{\partial x^\alpha}{\partial x'^\mu} = \delta_\mu^\alpha - \partial_\mu\epsilon^\alpha
+\end{align*}
+Therefore, from the transformation \eqref{eq:gtransformation}, we have \begin{align*}
+    g'_{\mu\nu} &= \frac{\partial x^\alpha}{\partial x'^\mu}\frac{\partial x^\beta}{\partial x'^\nu}g_{\alpha \beta} \\
+    &= (\delta_\mu^\alpha - \partial_\mu\epsilon^\alpha)(\delta_\nu^\beta - \partial_\nu\epsilon^\beta)g_{\alpha\beta}\\
+    &= g_{\mu\nu} - (\partial_\mu\epsilon_\nu+\partial_\nu\epsilon_\mu) + O(\epsilon^2)
+\end{align*}
+Therefore, we get the transformation as (upto order of $\epsilon$)\begin{align}
+    g_{\mu\nu} \to g_{\mu\nu}-(\partial_\mu\epsilon_\nu+\partial_\nu\epsilon_\mu)
+\end{align}
+The requirement that the transformation be conformal implies that \begin{align}
+    \partial_\mu\epsilon_\nu+\partial_\nu\epsilon_\mu = f(\bm x)g_{\mu\nu} \label{eq:confff} \\
+    \text{We say that } \Lambda(\bm{x}) = 1 - f(\bm x), \text{ so } f(\bm x) < 1 
+\end{align}
+The factor $f(\bm x)$ is denoted by taking the trace on both sides: \begin{equation} \begin{aligned}[b]
+    \partial_\mu\epsilon^\mu + \partial_\nu\epsilon^\nu = f(\bm x)\delta_\mu^\mu \\
+    \Rightarrow f(\bm x) = \frac{2}{d}\partial_\rho\epsilon^\rho = \frac{2}{d}(\partial \cdot\epsilon)
+\end{aligned}
+\end{equation}
+Now, what if we apply a second derivative on Eq. \eqref{eq:confff}:
+\begin{equation}
+\begin{aligned}[b]
+    \partial^\nu\left(\partial_\mu\epsilon_\nu+\partial_\nu\epsilon_\mu\right) &= \partial^\nu\left(\frac{2}{d}g_{\mu\nu}(\partial \cdot\epsilon)\right) \\
+   \Rightarrow \partial_\mu\partial^\nu\epsilon_\nu + \partial^\nu\partial_\nu\epsilon_\mu &= \frac2d g_{\mu\nu}\partial^\nu (\partial \cdot\epsilon) \\
+    \Rightarrow \partial_\mu (\partial \cdot\epsilon) + \Box\epsilon_\mu &= \frac2d \partial_\mu (\partial \cdot\epsilon) \\
+    \Rightarrow\left(1-\frac2d\right)\partial_\mu (\partial \cdot\epsilon) + \Box\epsilon_\mu &= 0 \label{eq:2.8}
+\end{aligned}
+\end{equation}
+Also, applying partial derivative $\partial_\nu$ on both sides of Eq. \eqref{eq:2.8}, we again get \begin{align}
+    \left(1-\frac2d\right)\partial_\nu\partial_\mu (\partial \cdot\epsilon) + \Box\partial_\nu\epsilon_\mu = 0 \label{eq:2.9}
+\end{align}
+Exchanging the indices $\mu \leftrightarrow \nu$ in Eq. \eqref{eq:2.9}, we again have \begin{equation}
+    \left(1-\frac2d\right)\partial_\mu\partial_\nu (\partial \cdot\epsilon) + \Box\partial_\mu\epsilon_\nu = 0 \label{eq:2.10}
+\end{equation}
+Now adding Eqs. \eqref{eq:2.9} and \eqref{eq:2.10}, we get \begin{equation}
+    \begin{aligned}[b]
+        2\left(1-\frac2d\right)\partial_\mu\partial_\nu (\partial \cdot\epsilon) + \Box \left(\partial_\mu\epsilon_\nu+\partial_\nu\epsilon_\mu\right) &= 0 \\
+        \Rightarrow 2\left(1-\frac2d\right)\partial_\mu\partial_\nu (\partial \cdot\epsilon) + \Box \left(\frac2d g_{\mu\nu}(\partial \cdot\epsilon)\right) &= 0 \\
+        \Rightarrow \left\{\left(1-\frac2d\right)\partial_\mu\partial_\nu+\frac1d g_{\mu\nu}\Box\right\}(\partial \cdot\epsilon) &= 0 \\
+        \text{or we can write }\quad \left\{(d-2)\partial_\mu\partial_\nu+g_{\mu\nu}\Box\right\}(\partial \cdot\epsilon) &= 0 \label{eq:2.11}
+    \end{aligned}
+\end{equation}
+One interesting thing we can see here is by taking the trace of the Eq. \eqref{eq:2.11}, we get \begin{equation}
+    \begin{aligned}[b]
+        \left\{(d-2)g^{\mu\nu}\partial_\mu\partial_\nu+g^{\mu\nu}g_{\mu\nu}\Box\right\}(\partial \cdot\epsilon) &=0 \\
+        \Rightarrow \left\{(d-2)\Box + d\Box\right\}(\partial \cdot\epsilon) &=0 \\
+        \Rightarrow \left\{(d-1)\Box\right\}(\partial \cdot\epsilon) &=0 \label{eq:2.12}
+    \end{aligned}
+\end{equation}
+Therefore, we see that for one dimension $d=1$, the transformation is always conformal transformation (kind of a trivial case). That means for $d=1$, Eq. \eqref{eq:2.12} will be satisfied for any $\epsilon^\mu(\bm x)$. So any transformation with $\epsilon^\mu(\bm x)$ will be a conformal transformation. Therefore, one dimensional transformations are not very interesting at all and the notion of angle doesn't exist. After $d = 1$, the next very dimension that is worth studying is the $d=2$ case(will include later). Now we consider for a general case, with $d \geq 3$.
+
+
+Now looking at Eq. \eqref{eq:2.12}, we can see that the third derivative of the equation involving $\epsilon^\mu$ are zero. This means that $\epsilon^\mu$ is at most quadractic in the coordinates $x^\mu$. We can therefore write a general expression for $\epsilon^\mu$ \begin{align}
+    \epsilon_\mu = a_\mu + b_{\mu\nu}x^\nu + c_{\mu\nu\rho}x^\nu x^\rho \qquad , \qquad  c_{\mu\nu\rho} = c_{\mu\rho\nu}  \label{eq:quadratic}
+\end{align}
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+\begin{thebibliography}{99}
+
+\bibitem{a}
+Philippe Di Franceso, Pierre Mathieu, David Sénéchal,
+\emph{Conformal Field theory},
+Springer(1997)
+
+\bibitem{b}
+Author,
+\emph{Title},
+arxiv:1234.5678.
+
+\bibitem{c}
+Author,
+\emph{Title},
+Publisher (year).
+
+\end{thebibliography}
+\end{document}
